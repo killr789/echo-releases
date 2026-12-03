@@ -179,6 +179,14 @@ SmartScreen and your antivirus check them before they open, and it asks
 before saving programs and scripts. Friends' PCs can be hacked too: only
 open programs you expected.
 
+## Rules and bans
+
+Echo has a founder who can warn, limit or ban accounts that break the rules.
+They can't read your messages; they see only messages people report. To
+report a message, point at it and click **🚩**. Someone who is banned sees
+that they're banned, until when and why; their friends see a label next to
+their name.
+
 ## For the curious
 
 Every installer here is signed with Echo's release key, and Echo checks that
