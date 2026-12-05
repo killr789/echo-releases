@@ -125,14 +125,24 @@ shares sound with an **entire screen**: pick your screen and tick the sound
 box it shows. Friends hear your computer's sound in stereo (never their own
 voices back) and can set its volume on your screen's picture.
 
+**Smooth motion** keeps 60 frames per second: on a slow connection the
+picture gets smaller instead of stuttering.
+
+In a **voice channel**, a shared screen shows as a notice: friends click
+**Watch** to see it (and hear its sound), and it's only sent to those
+watching, so it doesn't interrupt anyone. In a call, the other person sees it
+straight away.
+
 Tip: use headphones, so your microphone doesn't pick up the sound a second
 time.
 
 ## 5. Updates
 
-Echo updates itself. When a new version is out, a bar appears at the top of
-the window: **Echo x.y.z is available → Update now**. It checks the update's
-signature, installs it and restarts Echo. Nothing installs unless you click.
+Echo updates itself, and from version 0.2.1 updates are required: when a
+new version is out, Echo asks you to install it before you continue. **Update
+now** checks the update's signature, installs it and restarts Echo. If the
+download doesn't work (no internet, for example), you can continue for now
+and Echo asks again later.
 
 You can also check by hand: **Settings → About Echo → Check for updates**.
 
@@ -186,6 +196,13 @@ They can't read your messages; they see only messages people report. To
 report a message, point at it and click **🚩**. Someone who is banned sees
 that they're banned, until when and why; their friends see a label next to
 their name.
+
+After a report from a community, the founder may send an **Echo
+investigator** there for up to 7 days: members see "Echo investigator", never
+who it is, and its messages in red and blue. The founder can also pause
+posting, voice, files or invites in a community for a time (for one member
+or everyone), or remove someone from it; the person concerned sees what was
+stopped, until when and why.
 
 ## For the curious
 
