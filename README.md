@@ -1,3 +1,5 @@
+<img src="logo.svg" width="96" alt="Echo">
+
 # Echo
 
 **Private chat, voice and video for groups of friends, on Windows.**
@@ -119,7 +121,7 @@ You don't need to set anything up:
 ## Share your screen with sound
 
 In a call or voice channel, click the **screen** button. Pick **Clear
-text** (documents, code) or **Smooth motion** (games, videos), keep
+text** (crisp words and fine detail) or **Smooth motion** (games, videos), keep
 **Include sound** ticked, then click **Choose what to share**. Windows only
 shares sound with an **entire screen**: pick your screen and tick the sound
 box it shows. Friends hear your computer's sound in stereo (never their own
@@ -127,6 +129,13 @@ voices back) and can set its volume on your screen's picture.
 
 **Smooth motion** keeps 60 frames per second: on a slow connection the
 picture gets smaller instead of stuttering.
+
+**Encoder** (in the same panel): **Auto** uses your graphics card while your
+connection has room (it takes about a quarter of the processor, so the game
+you share keeps more of your PC) and the processor (VP8) when it's tight, for
+a bigger picture. You can also pick **Graphics card** or **VP8** yourself.
+The encoding always happens on your PC; servers only pass the picture on.
+Several friends watching share your upload fairly, so nobody stutters.
 
 In a **voice channel**, a shared screen shows as a notice: friends click
 **Watch** to see it (and hear its sound), and it's only sent to those
@@ -181,6 +190,25 @@ you might come back: your identity, friends and messages are in it.
 
 Yes. There's no server to pay for. Echo runs on your PCs, and these
 downloads are hosted by GitHub for free.
+
+## Change your voice
+
+In **Settings → Voice & audio → Voice changer** (or with the voice button
+in a call), pick **Feminine**, **Masculine**, **Alien**, **Robot**,
+**Giant** or **Chipmunk**. Feminine and Masculine adjust to your own voice,
+and **Strength** sets how far they go; **Hear your voice** lets you listen
+first (use headphones). It works in calls and voice channels.
+
+Everyone sees which voice you use, next to your name ("Feminine voice").
+The voice changer switches off by itself in a community while an Echo
+investigator is there, and while Echo's founder has limited your account.
+
+## Soundboard sounds
+
+In a voice channel, the **music** button opens the soundboard; **+** adds a
+sound to your community. Pick any sound file, even a whole song: drag the
+highlighted part to choose up to 5 seconds, set its volume, and Echo keeps
+just that part.
 
 ## Files from friends
 
