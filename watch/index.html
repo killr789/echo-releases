@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- YouTube asks embedders to say who they are: the site, never the full address. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Watch together in Echo</title>
+<style>
+  :root { --bg: #0a0c11; --text: #e8ebf1; --muted: #9aa3b2; --accent: #35d6b8; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  #player, #player iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  main { max-width: 520px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  h2 { font-size: 16px; margin: 24px 0 4px; }
+  p, li { color: var(--muted); }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--text); }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="player"></div>
+<main id="about" hidden>
+  <h1>Watch together in Echo</h1>
+  <p>Echo, a private chat app for friends, shows this page inside its window when someone adds a YouTube video and you choose <strong>Watch</strong>. It holds YouTube's own player and nothing else.</p>
+  <h2>Terms</h2>
+  <p>This feature uses YouTube API Services. By watching, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+  <h2>Privacy</h2>
+  <ul>
+    <li><strong>What Echo and this page collect:</strong> nothing. This page stores nothing on your PC, counts nobody and sends nothing to Echo's makers. It only passes play, pause and the position between Echo and the player.</li>
+    <li><strong>What your friends' Echos get:</strong> the video's id, title and position, straight from the person who added it, encrypted.</li>
+    <li><strong>What Google gets:</strong> once you choose Watch, YouTube's player loads from Google, as on youtube.com. Google sees your IP address and what you watch, may store cookies or similar data on your PC, and may show ads. The <a href="https://www.google.com/policies/privacy">Google Privacy Policy</a> says how it uses this. The player is loaded in YouTube's privacy-enhanced mode, and Echo never signs you in to a Google account.</li>
+    <li><strong>Your choice:</strong> nothing is loaded from Google before you choose Watch. To switch the feature off for good: Echo, Settings, Voice &amp; audio, YouTube together.</li>
+    <li>This page is served by GitHub Pages, so GitHub sees your IP address when it opens.</li>
+  </ul>
+</main>
+<script>
+  (function () {
+    "use strict";
+    // Opened by itself: says what it is. YouTube is loaded only for Echo.
+    if (window.parent === window) {
+      document.getElementById("about").hidden = false;
+      return;
+    }
+    var ECHO = ["http://tauri.localhost", "https://tauri.localhost", "http://localhost:1420"];
+    var STATES = { "-1": "waiting", "0": "ended", "1": "playing", "2": "paused", "3": "buffering", "5": "waiting" };
+    var echo = null, player = null, ready = false, next = null, volume = 100;
+
+    function say(state) {
+      if (!echo) return;
+      var data = ready && player.getVideoData ? player.getVideoData() : null;
+      window.parent.postMessage({
+        echo: "player",
+        state: state,
+        pos: ready ? player.getCurrentTime() : 0,
+        dur: ready ? player.getDuration() : 0,
+        title: (data && data.title) || ""
+      }, echo);
+    }
+
+    function load(v) {
+      if (!ready) { next = v; return; }
+      var what = { videoId: v.id, startSeconds: v.pos };
+      if (v.play) player.loadVideoById(what); else player.cueVideoById(what);
+    }
+
+    function start() {
+      var script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.onerror = function () { say("failed"); };
+      window.onYouTubeIframeAPIReady = function () {
+        player = new YT.Player("player", {
+          host: "https://www.youtube-nocookie.com",
+          width: "100%", height: "100%",
+          playerVars: { rel: 0, playsinline: 1, origin: location.origin },
+          events: {
+            onReady: function () { ready = true; player.setVolume(volume); if (next) load(next); next = null; },
+            onStateChange: function (e) { say(STATES[e.data] || "waiting"); },
+            onError: function () { say("failed"); }
+          }
+        });
+      };
+      document.head.appendChild(script);
+      // While it plays, once a second: for staying in step.
+      setInterval(function () { if (ready && player.getPlayerState() === 1) say("playing"); }, 1000);
+    }
+
+    window.addEventListener("message", function (e) {
+      if (e.source !== window.parent || ECHO.indexOf(e.origin) < 0) return;
+      var m = e.data;
+      if (!m || typeof m !== "object") return;
+      if (m.echo === "load" && /^[A-Za-z0-9_-]{11}$/.test(m.id) && isFinite(m.pos)) {
+        if (!echo) { echo = e.origin; start(); }
+        load({ id: m.id, pos: Math.max(0, Number(m.pos)), play: m.play === true });
+      } else if (m.echo === "volume" && m.volume >= 0 && m.volume <= 1) {
+        volume = Math.round(m.volume * 100);
+        if (ready) player.setVolume(volume);
+      } else if (!ready) {
+        if (next && m.echo === "play") next.play = true;
+        if (next && m.echo === "pause") next.play = false;
+        if (next && m.echo === "seek" && isFinite(m.pos)) next.pos = Math.max(0, Number(m.pos));
+      } else if (m.echo === "play") player.playVideo();
+      else if (m.echo === "pause") player.pauseVideo();
+      else if (m.echo === "seek" && isFinite(m.pos)) player.seekTo(Math.max(0, Number(m.pos)), true);
+    });
+    // Tells Echo that it may send the video now.
+    ECHO.forEach(function (origin) { window.parent.postMessage({ echo: "player", state: "ready", pos: 0, dur: 0 }, origin); });
+  })();
+</script>
+</body>
+</html>
