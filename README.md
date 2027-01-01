@@ -120,21 +120,19 @@ You don't need to set anything up:
 
 ## Share your screen with sound
 
-In a call or voice channel, click the **screen** button. Pick **Clear
-text** (crisp words and fine detail) or **Smooth motion** (games, videos), keep
-**Include sound** ticked, then click **Choose what to share**. Windows only
-shares sound with an **entire screen**: pick your screen and tick the sound
-box it shows. Friends hear your computer's sound in stereo (never their own
-voices back) and can set its volume on your screen's picture.
-
-**Smooth motion** keeps 60 frames per second: on a slow connection the
-picture gets smaller instead of stuttering.
+In a call or voice channel, click the **screen** button. The small arrow beside
+it chooses how: **1080p at 90** pictures a second (fast games), **2K at 60**
+(games and videos) or **4K at 30** (text and detail). Keep **Include sound**
+ticked, then click **Choose what to share**. Windows only shares sound with an
+**entire screen**: pick your screen and tick the sound box it shows. Friends
+hear your computer's sound in stereo (never their own voices back) and can set
+its volume on your screen's picture. A line tells them that you share, and on
+your own picture you see who sees it.
 
 **Encoder** (in the same panel): **Auto** uses your graphics card while your
-connection has room (it takes about a quarter of the processor, so the game
-you share keeps more of your PC) and the processor (VP8) when it's tight, for
-a bigger picture. You can also pick **Graphics card** or **VP8** yourself.
-The encoding always happens on your PC; servers only pass the picture on.
+connection has room, and the processor (AV1) when it's tight. You can also
+pick one of them yourself. The encoding always happens on your PC; servers only
+pass the picture on.
 Several friends watching share your upload fairly, so nobody stutters.
 
 In a **voice channel**, a shared screen shows as a notice: friends click
@@ -144,6 +142,27 @@ straight away.
 
 Tip: use headphones, so your microphone doesn't pick up the sound a second
 time.
+
+## Echo on your phone
+
+For iPhone, iPad and Android, with nothing to install. Your phone is a second
+window onto Echo on your PC, so **Echo has to be open there** (a friend's PC can
+step in for groups you share).
+
+1. On the PC: **Settings → Phone → Add a phone**. If Windows Firewall would
+   keep the phone out, Echo says so first and shows what to press.
+2. Put the phone on the same Wi-Fi as the PC. Point its camera at the code on
+   the PC, open the page, and follow its steps: put Echo on the home screen,
+   open it from there, and type the short code the PC shows.
+3. Away from home, switch on **Also on mobile data** in **Settings → Phone** on
+   the PC. It needs a router that lets Echo open a port; if yours doesn't, Echo
+   tells you.
+
+On the phone you can write, call, talk in voice channels, show the front or back
+camera, and walk around the 3D places. Sharing the phone's own screen works
+where the phone's browser allows it: iPhones from iOS 27 on, not Android.
+
+To remove a phone: **Settings → Phone → Remove**, on the PC.
 
 ## 5. Updates
 
