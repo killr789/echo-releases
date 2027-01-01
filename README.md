@@ -158,6 +158,11 @@ step in for groups you share).
    the PC. It needs a router that lets Echo open a port; if yours doesn't, Echo
    tells you.
 
+**When your PC is off**, a friend's PC that has Echo open lets your phone in: for
+the groups you share and the chat with that friend. From mobile data, that friend
+has to switch on **Also on mobile data** in **Settings → Phone** too; they don't
+need a phone of their own for it. It opens a port on their router while it's on.
+
 On the phone you can write, call, talk in voice channels, show the front or back
 camera, and walk around the 3D places. Sharing the phone's own screen works
 where the phone's browser allows it: iPhones from iOS 27 on, not Android.
